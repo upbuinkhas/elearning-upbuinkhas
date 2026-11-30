@@ -1,0 +1,1889 @@
+<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Learning Bahasa — UPT Pengembangan Bahasa UIN KHAS Jember</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #065f46;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .font-arabic {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.15;
+    }
+    .font-arabic-input {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.9;
+    }
+    .font-english {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.75;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-emerald-800 text-slate-900">
+  <!-- Top Header (Hidden on Login View to match split card layout) -->
+  <header id="mainTopHeader" class="hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white shadow-md border-b-4 border-amber-400 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-white p-1 shadow flex items-center justify-center shrink-0 overflow-hidden">
+          <img
+            src="https://drive.google.com/thumbnail?id=1YY3IEOaiT7f9yvYBBZR7WSrxDo2h846U&sz=w500"
+            alt="Logo UPT Pengembangan Bahasa"
+            class="w-full h-full object-contain rounded-lg"
+            onerror="this.style.display='none'; document.getElementById('hdrLogoFallback').classList.remove('hidden');"
+          />
+          <span id="hdrLogoFallback" class="hidden text-emerald-900 font-extrabold text-[10px] leading-tight text-center">UPT<br/>BAHASA</span>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300 truncate">UPT Pengembangan Bahasa</p>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">UIN Kiai Haji Achmad Siddiq Jember</h1>
+        </div>
+      </div>
+
+      <div id="headerUserBar" class="hidden items-center gap-2 sm:gap-3">
+        <div class="hidden md:block text-right">
+          <p id="hdrUserName" class="text-xs sm:text-sm font-bold text-white leading-tight"></p>
+          <p id="hdrUserSub" class="text-[11px] text-emerald-200 leading-tight"></p>
+        </div>
+        <span id="hdrRoleBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400 text-emerald-950"></span>
+        <button
+          type="button"
+          onclick="logoutUser()"
+          class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-600 text-white text-xs font-semibold border border-white/20 transition flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toastArea" class="fixed top-6 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
+
+  <!-- Main Content -->
+  <main id="mainContainer" class="flex-1 flex flex-col justify-center max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Login View -->
+    <section id="loginView" class="w-full flex items-center justify-center py-2">
+      <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <!-- Left Emerald Panel -->
+        <div class="md:col-span-5 bg-gradient-to-b from-emerald-800 via-emerald-900 to-emerald-950 text-white p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow flex items-center justify-center shrink-0 overflow-hidden">
+                <img
+                  src="https://drive.google.com/thumbnail?id=1YY3IEOaiT7f9yvYBBZR7WSrxDo2h846U&sz=w500"
+                  alt="Logo UPB UIN KHAS Jember"
+                  class="w-full h-full object-contain rounded-xl"
+                  onerror="this.style.display='none'; document.getElementById('loginLogoFallback').classList.remove('hidden');"
+                />
+                <span id="loginLogoFallback" class="hidden text-emerald-900 font-extrabold text-[10px] leading-tight text-center">UPB</span>
+              </div>
+              <div class="min-w-0">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-700/80 text-amber-300 border border-amber-400/30 mb-1">
+                  Portal E-Learning
+                </span>
+                <h1 class="text-xs sm:text-sm font-extrabold uppercase tracking-tight leading-snug text-white">
+                  UPT PENGEMBANGAN BAHASA
+                </h1>
+                <p class="text-[11px] text-emerald-200 leading-snug">
+                  UIN Kiai Haji Achmad Siddiq Jember
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-7 mb-5">
+              <p class="font-arabic text-2xl sm:text-[26px] font-bold text-amber-300 leading-relaxed">
+                مَرْحَبًا بِكُمْ فِي مَرْكَزِ تَطْوِيرِ اللُّغَاتِ
+              </p>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold leading-snug text-white mb-3">
+              Sistem Pembelajaran Bahasa Arab &amp; Inggris Terpadu
+            </h2>
+
+            <p class="text-xs sm:text-[13px] text-emerald-100/90 leading-relaxed">
+              Platform penguasaan 4 keterampilan bahasa (<span class="text-amber-300 font-semibold">Istima', Kalam, Qira'ah, Kitabah</span> &amp; <span class="text-amber-300 font-semibold">Listening, Speaking, Reading, Writing</span>) berbasis penjenjangan level terukur.
+            </p>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-white/15 space-y-3 text-xs text-emerald-100">
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-layer-group text-amber-300 mt-0.5 shrink-0"></i>
+              <div class="space-y-0.5">
+                <p>3 Tingkatan (Arab): <strong class="text-white">Mubtadi' • Mutawassith • Mutaqaddim</strong></p>
+                <p>3 Tingkatan (Inggris): <strong class="text-white">Beginner • Intermediate • Advanced</strong></p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-certificate text-amber-300 mt-0.5 shrink-0"></i>
+              <div class="space-y-0.5">
+                <p>Evaluasi Kenaikan Level (<em>Ikhtibar Tarqiyah</em>) Otomatis</p>
+                <p class="text-emerald-200/90">Automatic Level Advancement Evaluation (<em>Placement &amp; Progression Test</em>)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Login Form Panel -->
+        <div class="md:col-span-7 bg-white p-7 sm:p-10 flex flex-col justify-center">
+          <div class="max-w-md w-full mx-auto">
+            <h2 class="text-2xl font-extrabold text-slate-900">Masuk ke Akun Anda</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-6">
+              Gunakan NIM (Mahasiswa), NIP/Username (Dosen), atau Akun Admin.
+            </p>
+
+            <form id="loginForm" onsubmit="submitLogin(event)" class="space-y-4">
+              <div>
+                <label for="loginId" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  NIM / NIP / USERNAME
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                    <i class="fa-solid fa-user text-xs"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="loginId"
+                    required
+                    placeholder="Masukkan NIM, NIP, atau Username"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm text-slate-800"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="loginPass" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  KATA SANDI (PASSWORD)
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                  </span>
+                  <input
+                    type="password"
+                    id="loginPass"
+                    required
+                    placeholder="Masukkan kata sandi"
+                    class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm text-slate-800"
+                  />
+                  <button
+                    type="button"
+                    onclick="toggleLoginPass()"
+                    class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600"
+                    title="Lihat/Sembunyikan Password"
+                  >
+                    <i id="loginPassIcon" class="fa-solid fa-eye text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="loginSubmitBtn"
+                class="w-full mt-2 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+              >
+                <span>Masuk ke Portal</span>
+                <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardView" class="hidden space-y-6"></section>
+  </main>
+
+  <!-- Footer (Hidden on Login View to match split card layout) -->
+  <footer id="mainFooter" class="hidden bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    &copy; <span id="footerYear"></span> UPT Pengembangan Bahasa — UIN Kiai Haji Achmad Siddiq Jember
+  </footer>
+
+  <!-- Modal Container -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs items-center justify-center p-4">
+    <div id="modalCard" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar"></div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyRJmOMQNj5IOD79RPA3lnw76nHd85K16UJ4_zXvV3CyoXGG6tdeeGOUtXz2sxVdzvyKQ/exec",
+      DEFAULT_KKM: 75,
+      DEFAULT_DURATION_MINUTES: 15
+    };
+
+    const APP_STATE = {
+      user: null,
+      activeLang: "Arabic", // "Arabic" | "English"
+      activeSkill: "Istima",
+      activeLevelTab: null,
+      studentTab: "learn", // "learn" | "task" | "history"
+      dosenTab: "materi", // "materi" | "soal" | "tugas" | "rekap"
+      adminTab: "mahasiswa", // "mahasiswa" | "dosen" | "settings"
+      materiList: [],
+      soalList: [],
+      tugasList: [],
+      nilaiTesList: [],
+      usersList: [],
+      settings: {
+        KKM_DEFAULT: String(CONFIG.DEFAULT_KKM),
+        DURASI_TES_MENIT: String(CONFIG.DEFAULT_DURATION_MINUTES)
+      },
+      examState: null,
+      examTimerInterval: null
+    };
+
+    const SKILLS_BY_LANG = {
+      Arabic: [
+        { key: "Istima", label: "Istima'", sub: "Menyimak", icon: "fa-headphones" },
+        { key: "Kalam", label: "Kalam", sub: "Berbicara", icon: "fa-comments" },
+        { key: "Qiraah", label: "Qira'ah", sub: "Membaca", icon: "fa-book-open" },
+        { key: "Kitabah", label: "Kitabah", sub: "Menulis", icon: "fa-pen-nib" }
+      ],
+      English: [
+        { key: "Listening", label: "Listening", sub: "Menyimak", icon: "fa-headphones" },
+        { key: "Speaking", label: "Speaking", sub: "Berbicara", icon: "fa-comments" },
+        { key: "Reading", label: "Reading", sub: "Membaca", icon: "fa-book-open" },
+        { key: "Writing", label: "Writing", sub: "Menulis", icon: "fa-pen-nib" }
+      ]
+    };
+
+    const LEVELS_ORDER = ["Mubtadi'", "Mutawassith", "Mutaqaddim"];
+
+    function normalizeLevel(lvl) {
+      const raw = String(lvl || "").trim();
+      if (!raw) return "Mubtadi'";
+      const lower = raw.toLowerCase();
+      if (lower.includes("mubtadi") || lower.includes("beginner") || lower.includes("pemula")) return "Mubtadi'";
+      if (lower.includes("mutawassith") || lower.includes("intermediate") || lower.includes("menengah")) return "Mutawassith";
+      if (lower.includes("mutaqaddim") || lower.includes("advanced") || lower.includes("mahir")) return "Mutaqaddim";
+      return "Mubtadi'";
+    }
+
+    function isCompletedLevel(lvl) {
+      return String(lvl || "").toLowerCase().includes("selesai") || String(lvl || "").toLowerCase().includes("completed");
+    }
+
+    function getLevelIndex(lvl) {
+      if (isCompletedLevel(lvl)) return 3;
+      const idx = LEVELS_ORDER.indexOf(normalizeLevel(lvl));
+      return idx >= 0 ? idx : 0;
+    }
+
+    function formatLevelLabel(lvl, lang = APP_STATE.activeLang) {
+      if (lang === "English") {
+        if (isCompletedLevel(lvl)) return "Advanced (Completed)";
+        const norm = normalizeLevel(lvl);
+        if (norm === "Mubtadi'") return "Beginner";
+        if (norm === "Mutawassith") return "Intermediate";
+        if (norm === "Mutaqaddim") return "Advanced";
+        return "Beginner";
+      }
+      if (isCompletedLevel(lvl)) return "Mutaqaddim (Selesai)";
+      return normalizeLevel(lvl);
+    }
+
+    function getNextLevelValue(currentLevel) {
+      const norm = normalizeLevel(currentLevel);
+      if (norm === "Mubtadi'") return "Mutawassith";
+      if (norm === "Mutawassith") return "Mutaqaddim";
+      return "Mutaqaddim (Selesai)";
+    }
+
+    function getSkills(lang = APP_STATE.activeLang) {
+      return SKILLS_BY_LANG[lang] || SKILLS_BY_LANG.Arabic;
+    }
+
+    function getDefaultProgress() {
+      return {
+        Arabic: {
+          Istima: { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false, testPassed: false },
+          Kalam: { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false, testPassed: false },
+          Qiraah: { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false, testPassed: false },
+          Kitabah: { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false, testPassed: false }
+        },
+        English: {
+          Listening: { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false, testPassed: false },
+          Speaking: { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false, testPassed: false },
+          Reading: { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false, testPassed: false },
+          Writing: { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false, testPassed: false }
+        }
+      };
+    }
+
+    function parseUserProgress(jsonStr) {
+      const base = getDefaultProgress();
+      if (!jsonStr) return base;
+      try {
+        const parsed = typeof jsonStr === "string" ? JSON.parse(jsonStr) : jsonStr;
+        if (parsed.Arabic || parsed.English) {
+          ["Arabic", "English"].forEach(lang => {
+            if (parsed[lang]) {
+              getSkills(lang).forEach(sk => {
+                if (parsed[lang][sk.key]) {
+                  base[lang][sk.key] = { ...base[lang][sk.key], ...parsed[lang][sk.key] };
+                }
+              });
+            }
+          });
+        } else {
+          // Kompatibilitas format lama per maharah Arab
+          getSkills("Arabic").forEach(sk => {
+            if (parsed[sk.key]) {
+              base.Arabic[sk.key] = { ...base.Arabic[sk.key], ...parsed[sk.key] };
+            }
+          });
+        }
+      } catch (e) {}
+      return base;
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastArea");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-800 border-emerald-500 text-white",
+        error: "bg-rose-700 border-rose-500 text-white",
+        warning: "bg-amber-600 border-amber-400 text-white",
+        info: "bg-slate-800 border-slate-600 text-white"
+      };
+      const icons = {
+        success: "fa-circle-check",
+        error: "fa-circle-xmark",
+        warning: "fa-triangle-exclamation",
+        info: "fa-circle-info"
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg border-l-4 text-xs sm:text-sm font-medium ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 250);
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toggleLoginPass() {
+      const inp = document.getElementById("loginPass");
+      const icon = document.getElementById("loginPassIcon");
+      if (inp.type === "password") {
+        inp.type = "text";
+        icon.className = "fa-solid fa-eye-slash";
+      } else {
+        inp.type = "password";
+        icon.className = "fa-solid fa-eye";
+      }
+    }
+
+    function isGasConfigured() {
+      return CONFIG.GAS_WEB_APP_URL && !CONFIG.GAS_WEB_APP_URL.includes("GANTI_DENGAN_URL_WEB_APP");
+    }
+
+    async function apiGet(params = {}) {
+      if (!isGasConfigured()) {
+        throw new Error("URL Web App Google Apps Script belum diatur pada CONFIG.GAS_WEB_APP_URL.");
+      }
+      const query = new URLSearchParams(params).toString();
+      const res = await fetch(`${CONFIG.GAS_WEB_APP_URL}?${query}`);
+      const data = await res.json();
+      if (data.status === "error") throw new Error(data.message || "Terjadi kesalahan pada server.");
+      return data;
+    }
+
+    async function apiPost(payload = {}) {
+      if (!isGasConfigured()) {
+        throw new Error("URL Web App Google Apps Script belum diatur pada CONFIG.GAS_WEB_APP_URL.");
+      }
+      const res = await fetch(CONFIG.GAS_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.status === "error") throw new Error(data.message || "Terjadi kesalahan pada server.");
+      return data;
+    }
+
+    async function submitLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginId").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Memverifikasi...</span>`;
+
+      try {
+        const res = await apiPost({ action: "login", username, password });
+        APP_STATE.user = {
+          ...res.user,
+          progress: parseUserProgress(res.user.Status_Level_JSON)
+        };
+        await loadAllWorkspaceData();
+        enterDashboard();
+        showToast(`Selamat datang, ${APP_STATE.user.Nama}!`, "success");
+      } catch (err) {
+        showToast(err.message || "Gagal login. Periksa koneksi atau kredensial.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i><span>Masuk</span>`;
+      }
+    }
+
+    function logoutUser() {
+      if (APP_STATE.examTimerInterval) {
+        clearInterval(APP_STATE.examTimerInterval);
+        APP_STATE.examTimerInterval = null;
+      }
+      APP_STATE.user = null;
+      APP_STATE.examState = null;
+      document.body.className = "min-h-screen flex flex-col bg-emerald-800 text-slate-900";
+      document.getElementById("mainTopHeader").classList.add("hidden");
+      document.getElementById("mainFooter").classList.add("hidden");
+      document.getElementById("mainContainer").className = "flex-1 flex flex-col justify-center max-w-5xl w-full mx-auto px-4 sm:px-6 py-6";
+      document.getElementById("headerUserBar").classList.add("hidden");
+      document.getElementById("headerUserBar").classList.remove("flex");
+      document.getElementById("dashboardView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("loginForm").reset();
+    }
+
+    async function loadAllWorkspaceData() {
+      const initData = await apiGet({ action: "getInitialData" });
+      APP_STATE.materiList = (initData.materi || []).map(m => ({
+        ...m,
+        Bahasa: m.Bahasa || "Arabic"
+      }));
+      APP_STATE.soalList = (initData.soal || []).map(s => ({
+        ...s,
+        Bahasa: s.Bahasa || "Arabic"
+      }));
+      if (initData.settings) {
+        APP_STATE.settings = { ...APP_STATE.settings, ...initData.settings };
+      }
+
+      if (APP_STATE.user.Role === "Mahasiswa") {
+        const stData = await apiGet({ action: "getStudentData", nim: APP_STATE.user.Username });
+        APP_STATE.tugasList = (stData.tugas || []).map(t => ({
+          ...t,
+          Bahasa: t.Bahasa || "Arabic"
+        }));
+        APP_STATE.nilaiTesList = (stData.nilaiTes || []).map(n => ({
+          ...n,
+          Bahasa: n.Bahasa || "Arabic"
+        }));
+        if (stData.user && stData.user.Status_Level_JSON) {
+          APP_STATE.user.progress = parseUserProgress(stData.user.Status_Level_JSON);
+        }
+      } else {
+        const admData = await apiGet({ action: "getAdminDosenData" });
+        APP_STATE.usersList = (admData.users || []).map(u => ({
+          ...u,
+          progress: parseUserProgress(u.Status_Level_JSON)
+        }));
+        APP_STATE.tugasList = (admData.tugas || []).map(t => ({
+          ...t,
+          Bahasa: t.Bahasa || "Arabic"
+        }));
+        APP_STATE.nilaiTesList = (admData.nilaiTes || []).map(n => ({
+          ...n,
+          Bahasa: n.Bahasa || "Arabic"
+        }));
+      }
+    }
+
+    function enterDashboard() {
+      const u = APP_STATE.user;
+      document.body.className = "min-h-screen flex flex-col bg-slate-50 text-slate-900";
+      document.getElementById("mainTopHeader").classList.remove("hidden");
+      document.getElementById("mainFooter").classList.remove("hidden");
+      document.getElementById("mainContainer").className = "flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6";
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("dashboardView").classList.remove("hidden");
+
+      const bar = document.getElementById("headerUserBar");
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+      document.getElementById("hdrUserName").textContent = u.Nama;
+      document.getElementById("hdrUserSub").textContent = `${u.Username} • ${u.Kelas_Prodi || "-"}`;
+      document.getElementById("hdrRoleBadge").textContent = u.Role;
+
+      if (u.Role === "Mahasiswa") {
+        const firstSkill = getSkills(APP_STATE.activeLang)[0];
+        APP_STATE.activeSkill = firstSkill.key;
+        const skillProg = u.progress[APP_STATE.activeLang][APP_STATE.activeSkill];
+        APP_STATE.activeLevelTab = normalizeLevel(skillProg.currentLevel);
+        renderStudentView();
+      } else if (u.Role === "Dosen") {
+        renderDosenView();
+      } else if (u.Role === "Admin") {
+        renderAdminView();
+      }
+    }
+
+    function switchLanguage(lang) {
+      APP_STATE.activeLang = lang;
+      const skills = getSkills(lang);
+      if (!skills.some(s => s.key === APP_STATE.activeSkill)) {
+        APP_STATE.activeSkill = skills[0].key;
+      }
+      if (APP_STATE.user?.Role === "Mahasiswa") {
+        const prog = APP_STATE.user.progress[lang][APP_STATE.activeSkill];
+        APP_STATE.activeLevelTab = normalizeLevel(prog.currentLevel);
+        renderStudentView();
+      } else if (APP_STATE.user?.Role === "Dosen") {
+        renderDosenView();
+      } else if (APP_STATE.user?.Role === "Admin") {
+        renderAdminView();
+      }
+    }
+
+    function renderLanguageSwitcher() {
+      const isAr = APP_STATE.activeLang === "Arabic";
+      return `
+        <div class="inline-flex rounded-2xl bg-slate-100 p-1 border border-slate-200">
+          <button
+            type="button"
+            onclick="switchLanguage('Arabic')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+              isAr ? "bg-emerald-800 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
+            }"
+          >
+            <i class="fa-solid fa-moon"></i>
+            <span>Bahasa Arab</span>
+          </button>
+          <button
+            type="button"
+            onclick="switchLanguage('English')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+              !isAr ? "bg-emerald-800 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
+            }"
+          >
+            <i class="fa-solid fa-language"></i>
+            <span>Bahasa Inggris</span>
+          </button>
+        </div>
+      `;
+    }
+
+    // ==================== MAHASISWA ====================
+    function renderStudentView() {
+      const u = APP_STATE.user;
+      const lang = APP_STATE.activeLang;
+      const skills = getSkills(lang);
+      const langProg = u.progress[lang];
+
+      const container = document.getElementById("dashboardView");
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Dashboard Mahasiswa</p>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">${escapeHtml(u.Nama)}</h2>
+              <p class="text-xs sm:text-sm text-slate-500">NIM: <span class="font-semibold text-slate-700">${escapeHtml(u.Username)}</span> • ${escapeHtml(u.Kelas_Prodi || "-")}</p>
+            </div>
+            ${renderLanguageSwitcher()}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+            ${skills.map(sk => {
+              const p = langProg[sk.key] || { currentLevel: "Mubtadi'", completedMateri: [], taskSubmitted: false };
+              const lvlIdx = getLevelIndex(p.currentLevel);
+              const pct = Math.min(100, Math.round(((lvlIdx + (p.taskSubmitted ? 0.5 : 0)) / 3) * 100));
+              const isSelected = APP_STATE.activeSkill === sk.key;
+              return `
+                <button
+                  type="button"
+                  onclick="selectStudentSkill('${sk.key}')"
+                  class="text-left p-4 rounded-2xl border transition ${
+                    isSelected
+                      ? "bg-emerald-50/80 border-emerald-600 ring-2 ring-emerald-500/20"
+                      : "bg-white border-slate-200 hover:border-emerald-300"
+                  }"
+                >
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                      <i class="fa-solid ${sk.icon}"></i>
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">
+                      ${escapeHtml(formatLevelLabel(p.currentLevel, lang))}
+                    </span>
+                  </div>
+                  <p class="font-extrabold text-sm text-slate-900">${escapeHtml(sk.label)}</p>
+                  <p class="text-xs text-slate-500 mb-3">${escapeHtml(sk.sub)}</p>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-700 rounded-full transition-all" style="width:${pct}%"></div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setStudentTab('learn')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${APP_STATE.studentTab === "learn" ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}">
+                <i class="fa-solid fa-book-reader mr-1.5"></i>Materi & Latihan
+              </button>
+              <button type="button" onclick="setStudentTab('task')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${APP_STATE.studentTab === "task" ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}">
+                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload Tugas
+              </button>
+              <button type="button" onclick="setStudentTab('history')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${APP_STATE.studentTab === "history" ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}">
+                <i class="fa-solid fa-award mr-1.5"></i>Riwayat Nilai & Tes
+              </button>
+            </div>
+            <button
+              type="button"
+              onclick="openLevelExamModal()"
+              class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-2"
+            >
+              <i class="fa-solid fa-file-pen"></i>
+              <span>Tes Kenaikan Level</span>
+            </button>
+          </div>
+
+          <div id="studentTabContent"></div>
+        </div>
+      `;
+
+      renderStudentTabContent();
+    }
+
+    function selectStudentSkill(skillKey) {
+      APP_STATE.activeSkill = skillKey;
+      const prog = APP_STATE.user.progress[APP_STATE.activeLang][skillKey];
+      APP_STATE.activeLevelTab = normalizeLevel(prog.currentLevel);
+      renderStudentView();
+    }
+
+    function setStudentTab(tab) {
+      APP_STATE.studentTab = tab;
+      renderStudentView();
+    }
+
+    function renderStudentTabContent() {
+      const box = document.getElementById("studentTabContent");
+      if (!box) return;
+      if (APP_STATE.studentTab === "learn") {
+        renderStudentLearnTab(box);
+      } else if (APP_STATE.studentTab === "task") {
+        renderStudentTaskTab(box);
+      } else {
+        renderStudentHistoryTab(box);
+      }
+    }
+
+    function renderStudentLearnTab(box) {
+      const lang = APP_STATE.activeLang;
+      const skill = APP_STATE.activeSkill;
+      const prog = APP_STATE.user.progress[lang][skill];
+      const unlockedIdx = getLevelIndex(prog.currentLevel);
+      const selectedLevel = normalizeLevel(APP_STATE.activeLevelTab || prog.currentLevel);
+      const textClass = lang === "Arabic" ? "font-arabic text-xl sm:text-2xl" : "font-english text-sm sm:text-base";
+
+      const levelTabsHtml = LEVELS_ORDER.map((lvl, idx) => {
+        const locked = idx > unlockedIdx;
+        const active = selectedLevel === lvl;
+        const label = formatLevelLabel(lvl, lang);
+        return `
+          <button
+            type="button"
+            ${locked ? "disabled" : `onclick="selectStudentLevelTab('${lvl}')"`}
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+              locked
+                ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                : active
+                ? "bg-emerald-900 text-white border-emerald-900"
+                : "bg-white text-slate-700 border-slate-300 hover:border-emerald-500"
+            }"
+          >
+            <i class="fa-solid ${locked ? "fa-lock" : "fa-lock-open"}"></i>
+            <span>${escapeHtml(label)}</span>
+          </button>
+        `;
+      }).join("");
+
+      const materials = APP_STATE.materiList.filter(
+        m => (m.Bahasa || "Arabic") === lang && m.Maharah === skill && normalizeLevel(m.Level) === selectedLevel
+      );
+
+      const exercises = APP_STATE.soalList.filter(
+        s => (s.Bahasa || "Arabic") === lang && s.Maharah === skill && normalizeLevel(s.Level) === selectedLevel && s.Jenis === "Latihan"
+      );
+
+      box.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tingkatan Level (${escapeHtml(skill)})</p>
+            <div class="flex flex-wrap gap-2">${levelTabsHtml}</div>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-book text-emerald-700"></i>
+              <span>Materi Pembelajaran — ${escapeHtml(formatLevelLabel(selectedLevel, lang))}</span>
+            </h3>
+            ${
+              materials.length === 0
+                ? `<div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-sm text-slate-500">Belum ada materi untuk level ini.</div>`
+                : materials.map(m => {
+                    const isDone = Array.isArray(prog.completedMateri) && prog.completedMateri.includes(m.ID_Materi);
+                    return `
+                      <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(m.Judul)}</h4>
+                          <button
+                            type="button"
+                            onclick="markMateriCompleted('${escapeHtml(m.ID_Materi)}')"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                              isDone ? "bg-emerald-100 text-emerald-800" : "bg-emerald-800 hover:bg-emerald-900 text-white"
+                            }"
+                          >
+                            <i class="fa-solid ${isDone ? "fa-check-double" : "fa-check"} mr-1"></i>
+                            <span>${isDone ? "Selesai Dipelajari" : "Tandai Selesai"}</span>
+                          </button>
+                        </div>
+                        ${m.Konten_Arab ? `<div class="p-4 rounded-xl bg-white border border-emerald-100 ${textClass}">${escapeHtml(m.Konten_Arab).replace(/\n/g, "<br/>")}</div>` : ""}
+                        ${m.Penjelasan ? `<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(m.Penjelasan).replace(/\n/g, "<br/>")}</p>` : ""}
+                        ${
+                          m.Media_URL
+                            ? `<div class="pt-1"><a href="${escapeHtml(m.Media_URL)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:underline"><i class="fa-solid fa-play-circle"></i><span>Buka Media / Audio Materi</span></a></div>`
+                            : ""
+                        }
+                      </div>
+                    `;
+                  }).join("")
+            }
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-emerald-700"></i>
+              <span>Latihan Mandiri</span>
+            </h3>
+            ${
+              exercises.length === 0
+                ? `<div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-sm text-slate-500">Belum ada soal latihan pada level ini.</div>`
+                : exercises.map((q, idx) => `
+                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white space-y-3">
+                      <p class="text-xs font-bold text-emerald-800">Soal Latihan #${idx + 1}</p>
+                      <p class="font-semibold text-slate-900 ${lang === "Arabic" ? "font-arabic text-xl" : "text-sm sm:text-base"}">${escapeHtml(q.Pertanyaan_Arab)}</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${["A", "B", "C", "D"].map(opt => {
+                          const val = q["Opsi_" + opt];
+                          if (!val) return "";
+                          return `
+                            <button
+                              type="button"
+                              onclick="checkExerciseAnswer('${escapeHtml(q.ID_Soal)}', '${opt}', '${escapeHtml(q.Kunci)}', '${escapeHtml(q.Pembahasan || "")}')"
+                              class="text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/50 text-xs sm:text-sm transition ${lang === "Arabic" ? "font-arabic text-lg" : ""}"
+                            >
+                              <span class="font-bold text-emerald-800 mr-1.5">${opt}.</span>${escapeHtml(val)}
+                            </button>
+                          `;
+                        }).join("")}
+                      </div>
+                      <div id="exFeedback_${escapeHtml(q.ID_Soal)}" class="hidden p-3 rounded-xl text-xs sm:text-sm"></div>
+                    </div>
+                  `).join("")
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function selectStudentLevelTab(lvl) {
+      APP_STATE.activeLevelTab = lvl;
+      renderStudentTabContent();
+    }
+
+    function checkExerciseAnswer(idSoal, chosen, key, pembahasan) {
+      const box = document.getElementById(`exFeedback_${idSoal}`);
+      if (!box) return;
+      const correct = String(chosen).toUpperCase() === String(key).toUpperCase();
+      box.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "border", "border-emerald-200", "bg-rose-50", "text-rose-900", "border-rose-200");
+      if (correct) {
+        box.classList.add("bg-emerald-50", "text-emerald-900", "border", "border-emerald-200");
+        box.innerHTML = `<p class="font-bold"><i class="fa-solid fa-check-circle mr-1"></i>Jawaban Benar!</p>${pembahasan ? `<p class="mt-1 text-xs">${escapeHtml(pembahasan)}</p>` : ""}`;
+      } else {
+        box.classList.add("bg-rose-50", "text-rose-900", "border", "border-rose-200");
+        box.innerHTML = `<p class="font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i>Kurang tepat. Kunci jawaban: ${escapeHtml(key)}</p>${pembahasan ? `<p class="mt-1 text-xs">${escapeHtml(pembahasan)}</p>` : ""}`;
+      }
+    }
+
+    async function markMateriCompleted(idMateri) {
+      const lang = APP_STATE.activeLang;
+      const skill = APP_STATE.activeSkill;
+      const p = APP_STATE.user.progress[lang][skill];
+      if (!Array.isArray(p.completedMateri)) p.completedMateri = [];
+      if (!p.completedMateri.includes(idMateri)) {
+        p.completedMateri.push(idMateri);
+      }
+      renderStudentTabContent();
+      try {
+        await apiPost({
+          action: "updateProgress",
+          nim: APP_STATE.user.Username,
+          progress: APP_STATE.user.progress
+        });
+        showToast("Progres materi tersimpan.", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function renderStudentTaskTab(box) {
+      const lang = APP_STATE.activeLang;
+      const skill = APP_STATE.activeSkill;
+      const prog = APP_STATE.user.progress[lang][skill];
+      const currentLvl = normalizeLevel(prog.currentLevel);
+      const currentLvlLabel = formatLevelLabel(currentLvl, lang);
+
+      const myTasks = APP_STATE.tugasList.filter(
+        t => String(t.NIM).trim() === String(APP_STATE.user.Username).trim() && (t.Bahasa || "Arabic") === lang && t.Maharah === skill
+      );
+
+      box.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <form onsubmit="submitStudentTask(event)" class="space-y-4 p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Pengumpulan Tugas — ${escapeHtml(skill)}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Level aktif: <span class="font-bold text-emerald-800">${escapeHtml(currentLvlLabel)}</span></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Unggah File Tugas (PDF, DOCX, MP3, Gambar)</label>
+              <input type="file" id="taskFileInput" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-800 file:text-white hover:file:bg-emerald-900" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Atau Tautan Google Drive / YouTube / Rekaman</label>
+              <input type="url" id="taskLinkInput" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Mahasiswa</label>
+              <textarea id="taskNoteInput" rows="3" placeholder="Tuliskan keterangan tugas..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600"></textarea>
+            </div>
+
+            <button type="submit" id="submitTaskBtn" class="w-full py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm transition">
+              <i class="fa-solid fa-paper-plane mr-1.5"></i>Kirim Tugas
+            </button>
+          </form>
+
+          <div class="space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">Riwayat Tugas (${escapeHtml(skill)})</h3>
+            ${
+              myTasks.length === 0
+                ? `<div class="p-6 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-500">Belum ada tugas yang dikumpulkan pada keterampilan ini.</div>`
+                : myTasks.map(t => `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-emerald-900">${escapeHtml(formatLevelLabel(t.Level, lang))}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                          t.Status === "Lulus"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : t.Status === "Revisi"
+                            ? "bg-rose-100 text-rose-800"
+                            : "bg-amber-100 text-amber-800"
+                        }">${escapeHtml(t.Status || "Menunggu Penilaian")}</span>
+                      </div>
+                      ${t.File_URL ? `<a href="${escapeHtml(t.File_URL)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"><i class="fa-solid fa-link"></i>Lihat File / Tautan Tugas</a>` : ""}
+                      ${t.Catatan_Mahasiswa && t.Catatan_Mahasiswa !== "-" ? `<p class="text-xs text-slate-600">${escapeHtml(t.Catatan_Mahasiswa)}</p>` : ""}
+                      <div class="text-xs text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100">
+                        <span>Nilai: <strong class="text-slate-800">${escapeHtml(t.Nilai !== "" && t.Nilai !== undefined ? t.Nilai : "-")}</strong></span>
+                        <span>${escapeHtml(t.Timestamp || "")}</span>
+                      </div>
+                      ${t.Feedback_Dosen ? `<p class="text-xs bg-slate-50 p-2.5 rounded-xl text-slate-700"><strong>Catatan Dosen:</strong> ${escapeHtml(t.Feedback_Dosen)}</p>` : ""}
+                    </div>
+                  `).join("")
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    async function submitStudentTask(e) {
+      e.preventDefault();
+      const lang = APP_STATE.activeLang;
+      const skill = APP_STATE.activeSkill;
+      const currentLvl = normalizeLevel(APP_STATE.user.progress[lang][skill].currentLevel);
+      const fileInput = document.getElementById("taskFileInput");
+      const linkUrl = document.getElementById("taskLinkInput").value.trim();
+      const catatan = document.getElementById("taskNoteInput").value.trim();
+      const btn = document.getElementById("submitTaskBtn");
+
+      const file = fileInput.files && fileInput.files[0];
+      if (!file && !linkUrl) {
+        showToast("Pilih file tugas atau masukkan tautan terlebih dahulu.", "warning");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Mengunggah...`;
+
+      try {
+        let fileData = "";
+        let fileName = "";
+        let mimeType = "";
+
+        if (file) {
+          fileName = file.name;
+          mimeType = file.type || "application/octet-stream";
+          fileData = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const res = String(reader.result || "");
+              resolve(res.includes(",") ? res.split(",")[1] : res);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const res = await apiPost({
+          action: "submitTugas",
+          nim: APP_STATE.user.Username,
+          nama: APP_STATE.user.Nama,
+          bahasa: lang,
+          maharah: skill,
+          level: currentLvl,
+          catatan,
+          linkUrl,
+          fileData,
+          fileName,
+          mimeType
+        });
+
+        APP_STATE.user.progress[lang][skill].taskSubmitted = true;
+        await loadAllWorkspaceData();
+        renderStudentView();
+        showToast(res.message || "Tugas berhasil dikirim!", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i>Kirim Tugas`;
+      }
+    }
+
+    function renderStudentHistoryTab(box) {
+      const lang = APP_STATE.activeLang;
+      const scores = APP_STATE.nilaiTesList.filter(
+        n => String(n.NIM).trim() === String(APP_STATE.user.Username).trim() && (n.Bahasa || "Arabic") === lang
+      );
+
+      box.innerHTML = `
+        <div class="space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Riwayat Tes Kenaikan Level (${lang === "Arabic" ? "Bahasa Arab" : "Bahasa Inggris"})</h3>
+          ${
+            scores.length === 0
+              ? `<div class="p-6 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-500">Belum ada riwayat tes kenaikan level.</div>`
+              : `<div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                        <th class="py-2.5 px-3 font-bold">Keterampilan</th>
+                        <th class="py-2.5 px-3 font-bold">Level</th>
+                        <th class="py-2.5 px-3 font-bold">Skor</th>
+                        <th class="py-2.5 px-3 font-bold">Status</th>
+                        <th class="py-2.5 px-3 font-bold">Waktu</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${scores.map(s => `
+                        <tr class="border-b border-slate-100">
+                          <td class="py-2.5 px-3 font-semibold">${escapeHtml(s.Maharah)}</td>
+                          <td class="py-2.5 px-3">${escapeHtml(formatLevelLabel(s.Level, lang))}</td>
+                          <td class="py-2.5 px-3 font-bold">${escapeHtml(s.Skor)}</td>
+                          <td class="py-2.5 px-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${s.Status_Lulus === "LULUS" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                              ${escapeHtml(s.Status_Lulus)}
+                            </span>
+                          </td>
+                          <td class="py-2.5 px-3 text-slate-500">${escapeHtml(s.Timestamp || "")}</td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>`
+          }
+        </div>
+      `;
+    }
+
+    function openLevelExamModal() {
+      const lang = APP_STATE.activeLang;
+      const skill = APP_STATE.activeSkill;
+      const prog = APP_STATE.user.progress[lang][skill];
+
+      if (isCompletedLevel(prog.currentLevel)) {
+        showToast("Anda sudah menyelesaikan seluruh tingkatan pada keterampilan ini.", "info");
+        return;
+      }
+
+      const currentLvl = normalizeLevel(prog.currentLevel);
+      const questions = APP_STATE.soalList.filter(
+        q => (q.Bahasa || "Arabic") === lang && q.Maharah === skill && normalizeLevel(q.Level) === currentLvl && q.Jenis === "Tes_Kenaikan"
+      );
+
+      if (questions.length === 0) {
+        showToast("Soal tes kenaikan level belum tersedia untuk level ini.", "warning");
+        return;
+      }
+
+      const shuffled = [...questions].sort(() => Math.random() - 0.5);
+      const durationSec = (Number(APP_STATE.settings.DURASI_TES_MENIT) || CONFIG.DEFAULT_DURATION_MINUTES) * 60;
+
+      APP_STATE.examState = {
+        lang,
+        skill,
+        level: currentLvl,
+        questions: shuffled,
+        answers: {},
+        secondsLeft: durationSec
+      };
+
+      renderExamModal();
+      openModal();
+
+      if (APP_STATE.examTimerInterval) clearInterval(APP_STATE.examTimerInterval);
+      APP_STATE.examTimerInterval = setInterval(() => {
+        if (!APP_STATE.examState) return;
+        APP_STATE.examState.secondsLeft -= 1;
+        const timerEl = document.getElementById("examTimerText");
+        if (timerEl) {
+          const m = Math.floor(Math.max(0, APP_STATE.examState.secondsLeft) / 60);
+          const s = Math.max(0, APP_STATE.examState.secondsLeft) % 60;
+          timerEl.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+        if (APP_STATE.examState.secondsLeft <= 0) {
+          clearInterval(APP_STATE.examTimerInterval);
+          APP_STATE.examTimerInterval = null;
+          finishLevelExam();
+        }
+      }, 1000);
+    }
+
+    function renderExamModal() {
+      const ex = APP_STATE.examState;
+      if (!ex) return;
+      const m = Math.floor(ex.secondsLeft / 60);
+      const s = ex.secondsLeft % 60;
+      const lvlLabel = formatLevelLabel(ex.level, ex.lang);
+
+      document.getElementById("modalCard").innerHTML = `
+        <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between gap-3 sticky top-0 bg-white z-10">
+          <div>
+            <p class="text-xs font-bold uppercase text-emerald-700">Tes Kenaikan Level • ${escapeHtml(ex.skill)}</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(lvlLabel)}</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm">
+              <i class="fa-solid fa-clock mr-1"></i><span id="examTimerText">${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}</span>
+            </span>
+            <button type="button" onclick="cancelExamModal()" class="text-slate-400 hover:text-slate-700 text-lg">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          ${ex.questions.map((q, i) => `
+            <div class="p-4 rounded-2xl border border-slate-200 space-y-2.5">
+              <p class="text-xs font-bold text-slate-500">Pertanyaan ${i + 1} dari ${ex.questions.length}</p>
+              <p class="font-semibold text-slate-900 ${ex.lang === "Arabic" ? "font-arabic text-xl" : "text-sm sm:text-base"}">${escapeHtml(q.Pertanyaan_Arab)}</p>
+              <div class="space-y-1.5">
+                ${["A", "B", "C", "D"].map(opt => {
+                  const txt = q["Opsi_" + opt];
+                  if (!txt) return "";
+                  const checked = ex.answers[q.ID_Soal] === opt;
+                  return `
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs sm:text-sm ${checked ? "bg-emerald-50 border-emerald-600 font-semibold" : "border-slate-200 hover:bg-slate-50"} ${ex.lang === "Arabic" ? "font-arabic text-lg" : ""}">
+                      <input type="radio" name="exam_q_${escapeHtml(q.ID_Soal)}" ${checked ? "checked" : ""} onchange="selectExamAnswer('${escapeHtml(q.ID_Soal)}', '${opt}')" class="accent-emerald-700" />
+                      <span><strong>${opt}.</strong> ${escapeHtml(txt)}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `).join("")}
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="cancelExamModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-50">Batal</button>
+            <button type="button" onclick="finishLevelExam()" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold">Kumpulkan Jawaban</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectExamAnswer(idSoal, opt) {
+      if (!APP_STATE.examState) return;
+      APP_STATE.examState.answers[idSoal] = opt;
+    }
+
+    function cancelExamModal() {
+      if (APP_STATE.examTimerInterval) {
+        clearInterval(APP_STATE.examTimerInterval);
+        APP_STATE.examTimerInterval = null;
+      }
+      APP_STATE.examState = null;
+      closeModal();
+    }
+
+    async function finishLevelExam() {
+      const ex = APP_STATE.examState;
+      if (!ex) return;
+      if (APP_STATE.examTimerInterval) {
+        clearInterval(APP_STATE.examTimerInterval);
+        APP_STATE.examTimerInterval = null;
+      }
+
+      let correctCount = 0;
+      ex.questions.forEach(q => {
+        if (String(ex.answers[q.ID_Soal] || "").toUpperCase() === String(q.Kunci || "").toUpperCase()) {
+          correctCount += 1;
+        }
+      });
+      const skor = Math.round((correctCount / ex.questions.length) * 100);
+      const kkm = Number(APP_STATE.settings.KKM_DEFAULT) || CONFIG.DEFAULT_KKM;
+
+      APP_STATE.examState = null;
+      closeModal();
+
+      try {
+        const res = await apiPost({
+          action: "submitTesKenaikan",
+          nim: APP_STATE.user.Username,
+          bahasa: ex.lang,
+          maharah: ex.skill,
+          level: ex.level,
+          skor,
+          kkm
+        });
+
+        await loadAllWorkspaceData();
+        const unlockedLabel = formatLevelLabel(res.nextLevel || getNextLevelValue(ex.level), ex.lang);
+        if (res.lulus) {
+          APP_STATE.activeLevelTab = normalizeLevel(res.nextLevel || ex.level);
+          showToast(`Selamat! Skor Anda ${skor} (KKM ${kkm}). Level terbuka: ${unlockedLabel}`, "success");
+        } else {
+          showToast(`Skor Anda ${skor} (KKM ${kkm}). Silakan pelajari kembali materi dan coba lagi.`, "warning");
+        }
+        renderStudentView();
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    // ==================== DOSEN ====================
+    function renderDosenView() {
+      const u = APP_STATE.user;
+      const lang = APP_STATE.activeLang;
+      const container = document.getElementById("dashboardView");
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Dashboard Dosen & Generator Konten</p>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">${escapeHtml(u.Nama)}</h2>
+              <p class="text-xs sm:text-sm text-slate-500">NIP/Username: ${escapeHtml(u.Username)} • ${escapeHtml(u.Kelas_Prodi || "-")}</p>
+            </div>
+            ${renderLanguageSwitcher()}
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-5">
+            ${[
+              { id: "materi", label: "Generator Materi", icon: "fa-book-open" },
+              { id: "soal", label: "Bank Soal", icon: "fa-circle-question" },
+              { id: "tugas", label: "Penilaian Tugas", icon: "fa-check-to-slot" },
+              { id: "rekap", label: "Rekap Progres", icon: "fa-chart-line" }
+            ].map(t => `
+              <button
+                type="button"
+                onclick="setDosenTab('${t.id}')"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  APP_STATE.dosenTab === t.id ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }"
+              >
+                <i class="fa-solid ${t.icon} mr-1.5"></i>${t.label}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div id="dosenTabContent" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6"></div>
+      `;
+
+      renderDosenTabContent();
+    }
+
+    function setDosenTab(tab) {
+      APP_STATE.dosenTab = tab;
+      renderDosenTabContent();
+    }
+
+    function renderDosenTabContent() {
+      const box = document.getElementById("dosenTabContent");
+      if (!box) return;
+      if (APP_STATE.dosenTab === "materi") renderDosenMateriTab(box);
+      else if (APP_STATE.dosenTab === "soal") renderDosenSoalTab(box);
+      else if (APP_STATE.dosenTab === "tugas") renderDosenTugasTab(box);
+      else renderDosenRekapTab(box);
+    }
+
+    function renderLevelOptionsHtml(lang) {
+      return LEVELS_ORDER.map(lvl => `<option value="${escapeHtml(lvl)}">${escapeHtml(formatLevelLabel(lvl, lang))}</option>`).join("");
+    }
+
+    function renderDosenMateriTab(box) {
+      const lang = APP_STATE.activeLang;
+      const skills = getSkills(lang);
+      const textClass = lang === "Arabic" ? "font-arabic-input text-xl" : "font-english text-sm";
+
+      box.innerHTML = `
+        <form onsubmit="submitDosenMateri(event)" class="space-y-4 max-w-3xl">
+          <h3 class="text-base font-extrabold text-slate-900">Publikasi Materi (${lang === "Arabic" ? "Bahasa Arab" : "Bahasa Inggris"})</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Keterampilan</label>
+              <select id="matSkill" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                ${skills.map(s => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.label)}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tingkat Level</label>
+              <select id="matLevel" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                ${renderLevelOptionsHtml(lang)}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Urutan</label>
+              <input type="number" id="matOrder" value="1" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Materi</label>
+            <input type="text" id="matTitle" required placeholder="Judul modul pembelajaran" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">${lang === "Arabic" ? "Teks Bahasa Arab (RTL)" : "Teks Materi / Bacaan / Dialog"}</label>
+            <textarea id="matContent" rows="4" oninput="updateMateriPreview()" placeholder="${lang === "Arabic" ? "اكتب النص العربي هنا..." : "Write learning text or dialogue here..."}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 ${textClass}"></textarea>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-bold uppercase text-slate-400 mb-1">Pratinjau Teks</p>
+            <div id="matPreview" class="${lang === "Arabic" ? "font-arabic text-xl" : "font-english text-sm"} text-slate-800">-</div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Penjelasan / Terjemahan / Instruksi</label>
+            <textarea id="matDesc" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tautan Audio / Video / Media (Opsional)</label>
+            <input type="url" id="matMedia" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold">
+            <i class="fa-solid fa-save mr-1.5"></i>Simpan Materi
+          </button>
+        </form>
+      `;
+    }
+
+    function updateMateriPreview() {
+      const inp = document.getElementById("matContent");
+      const prev = document.getElementById("matPreview");
+      if (!inp || !prev) return;
+      prev.innerHTML = inp.value.trim() ? escapeHtml(inp.value).replace(/\n/g, "<br/>") : "-";
+    }
+
+    async function submitDosenMateri(e) {
+      e.preventDefault();
+      try {
+        await apiPost({
+          action: "addMateri",
+          bahasa: APP_STATE.activeLang,
+          maharah: document.getElementById("matSkill").value,
+          level: document.getElementById("matLevel").value,
+          urutan: Number(document.getElementById("matOrder").value) || 1,
+          judul: document.getElementById("matTitle").value.trim(),
+          kontenArab: document.getElementById("matContent").value,
+          penjelasan: document.getElementById("matDesc").value.trim(),
+          mediaUrl: document.getElementById("matMedia").value.trim(),
+          pembuat: APP_STATE.user.Nama
+        });
+        await loadAllWorkspaceData();
+        showToast("Materi berhasil disimpan.", "success");
+        document.getElementById("matTitle").value = "";
+        document.getElementById("matContent").value = "";
+        document.getElementById("matDesc").value = "";
+        document.getElementById("matMedia").value = "";
+        updateMateriPreview();
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function renderDosenSoalTab(box) {
+      const lang = APP_STATE.activeLang;
+      const skills = getSkills(lang);
+      const qClass = lang === "Arabic" ? "font-arabic-input text-lg" : "text-sm";
+
+      box.innerHTML = `
+        <form onsubmit="submitDosenSoal(event)" class="space-y-4 max-w-3xl">
+          <h3 class="text-base font-extrabold text-slate-900">Tambah Soal (${lang === "Arabic" ? "Bahasa Arab" : "Bahasa Inggris"})</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Soal</label>
+              <select id="soalJenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="Latihan">Latihan Mandiri</option>
+                <option value="Tes_Kenaikan">Tes Kenaikan Level</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Keterampilan</label>
+              <select id="soalSkill" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                ${skills.map(s => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.label)}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tingkat Level</label>
+              <select id="soalLevel" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                ${renderLevelOptionsHtml(lang)}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pertanyaan</label>
+            <textarea id="soalPertanyaan" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 ${qClass}"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-bold text-slate-700 mb-1">Opsi A</label><input type="text" id="soalA" required class="w-full px-3 py-2 rounded-xl border border-slate-300 ${qClass}" /></div>
+            <div><label class="block text-xs font-bold text-slate-700 mb-1">Opsi B</label><input type="text" id="soalB" required class="w-full px-3 py-2 rounded-xl border border-slate-300 ${qClass}" /></div>
+            <div><label class="block text-xs font-bold text-slate-700 mb-1">Opsi C</label><input type="text" id="soalC" required class="w-full px-3 py-2 rounded-xl border border-slate-300 ${qClass}" /></div>
+            <div><label class="block text-xs font-bold text-slate-700 mb-1">Opsi D</label><input type="text" id="soalD" required class="w-full px-3 py-2 rounded-xl border border-slate-300 ${qClass}" /></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kunci Jawaban</label>
+              <select id="soalKunci" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Pembahasan (Opsional)</label>
+              <input type="text" id="soalBahasan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold">
+            <i class="fa-solid fa-plus mr-1.5"></i>Simpan Soal
+          </button>
+        </form>
+      `;
+    }
+
+    async function submitDosenSoal(e) {
+      e.preventDefault();
+      try {
+        await apiPost({
+          action: "addSoal",
+          bahasa: APP_STATE.activeLang,
+          jenis: document.getElementById("soalJenis").value,
+          maharah: document.getElementById("soalSkill").value,
+          level: document.getElementById("soalLevel").value,
+          pertanyaanArab: document.getElementById("soalPertanyaan").value.trim(),
+          opsiA: document.getElementById("soalA").value.trim(),
+          opsiB: document.getElementById("soalB").value.trim(),
+          opsiC: document.getElementById("soalC").value.trim(),
+          opsiD: document.getElementById("soalD").value.trim(),
+          kunci: document.getElementById("soalKunci").value,
+          pembahasan: document.getElementById("soalBahasan").value.trim()
+        });
+        await loadAllWorkspaceData();
+        showToast("Soal berhasil disimpan.", "success");
+        document.getElementById("soalPertanyaan").value = "";
+        document.getElementById("soalA").value = "";
+        document.getElementById("soalB").value = "";
+        document.getElementById("soalC").value = "";
+        document.getElementById("soalD").value = "";
+        document.getElementById("soalBahasan").value = "";
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function renderDosenTugasTab(box) {
+      const lang = APP_STATE.activeLang;
+      const list = APP_STATE.tugasList.filter(t => (t.Bahasa || "Arabic") === lang);
+
+      box.innerHTML = `
+        <div class="space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Daftar Tugas Mahasiswa (${lang === "Arabic" ? "Bahasa Arab" : "Bahasa Inggris"})</h3>
+          ${
+            list.length === 0
+              ? `<p class="text-sm text-slate-500">Belum ada tugas masuk.</p>`
+              : list.map(t => `
+                  <div class="p-4 rounded-2xl border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p class="font-bold text-sm text-slate-900">${escapeHtml(t.Nama)} <span class="text-slate-500 font-normal">(${escapeHtml(t.NIM)})</span></p>
+                        <p class="text-xs text-emerald-800 font-semibold">${escapeHtml(t.Maharah)} • ${escapeHtml(formatLevelLabel(t.Level, lang))}</p>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${t.Status === "Lulus" ? "bg-emerald-100 text-emerald-800" : t.Status === "Revisi" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800"}">${escapeHtml(t.Status || "Menunggu Penilaian")}</span>
+                    </div>
+                    ${t.File_URL ? `<a href="${escapeHtml(t.File_URL)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"><i class="fa-solid fa-file-arrow-down"></i>Buka File / Tautan</a>` : ""}
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1">
+                      <input type="number" min="0" max="100" id="gradeVal_${escapeHtml(t.ID_Tugas)}" value="${escapeHtml(t.Nilai ?? "")}" placeholder="Nilai (0-100)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+                      <input type="text" id="gradeFb_${escapeHtml(t.ID_Tugas)}" value="${escapeHtml(t.Feedback_Dosen || "")}" placeholder="Catatan koreksi" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+                      <div class="flex gap-1.5">
+                        <button type="button" onclick="saveTaskGrade('${escapeHtml(t.ID_Tugas)}', 'Lulus')" class="flex-1 px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Lulus</button>
+                        <button type="button" onclick="saveTaskGrade('${escapeHtml(t.ID_Tugas)}', 'Revisi')" class="flex-1 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Revisi</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join("")
+          }
+        </div>
+      `;
+    }
+
+    async function saveTaskGrade(idTugas, status) {
+      const nilai = document.getElementById(`gradeVal_${idTugas}`).value;
+      const feedback = document.getElementById(`gradeFb_${idTugas}`).value;
+      try {
+        await apiPost({ action: "gradeTugas", idTugas, nilai, feedback, status });
+        await loadAllWorkspaceData();
+        renderDosenTugasTab(document.getElementById("dosenTabContent"));
+        showToast("Penilaian tugas disimpan.", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function renderDosenRekapTab(box) {
+      const lang = APP_STATE.activeLang;
+      const skills = getSkills(lang);
+      const students = APP_STATE.usersList.filter(u => u.Role === "Mahasiswa");
+
+      box.innerHTML = `
+        <div class="space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Rekap Progres Mahasiswa (${lang === "Arabic" ? "Bahasa Arab" : "Bahasa Inggris"})</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold">NIM</th>
+                  <th class="py-2.5 px-3 font-bold">Nama</th>
+                  <th class="py-2.5 px-3 font-bold">Kelas/Prodi</th>
+                  ${skills.map(s => `<th class="py-2.5 px-3 font-bold">${escapeHtml(s.label)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${students.map(st => {
+                  const prog = st.progress?.[lang] || getDefaultProgress()[lang];
+                  return `
+                    <tr class="border-b border-slate-100">
+                      <td class="py-2.5 px-3 font-mono">${escapeHtml(st.Username)}</td>
+                      <td class="py-2.5 px-3 font-semibold">${escapeHtml(st.Nama)}</td>
+                      <td class="py-2.5 px-3 text-slate-600">${escapeHtml(st.Kelas_Prodi || "-")}</td>
+                      ${skills.map(s => `<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800">${escapeHtml(formatLevelLabel(prog[s.key]?.currentLevel, lang))}</span></td>`).join("")}
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== ADMIN ====================
+    function renderAdminView() {
+      const u = APP_STATE.user;
+      const lang = APP_STATE.activeLang;
+      const container = document.getElementById("dashboardView");
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Dashboard Administrator</p>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">${escapeHtml(u.Nama)}</h2>
+              <p class="text-xs sm:text-sm text-slate-500">UPT Pengembangan Bahasa — UIN Kiai Haji Achmad Siddiq Jember</p>
+            </div>
+            ${renderLanguageSwitcher()}
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-5">
+            ${[
+              { id: "mahasiswa", label: "Data Mahasiswa", icon: "fa-user-graduate" },
+              { id: "dosen", label: "Akun Dosen", icon: "fa-chalkboard-user" },
+              { id: "settings", label: "Pengaturan Sistem", icon: "fa-sliders" }
+            ].map(t => `
+              <button
+                type="button"
+                onclick="setAdminTab('${t.id}')"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  APP_STATE.adminTab === t.id ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }"
+              >
+                <i class="fa-solid ${t.icon} mr-1.5"></i>${t.label}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div id="adminTabContent" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6"></div>
+      `;
+
+      renderAdminTabContent();
+    }
+
+    function setAdminTab(tab) {
+      APP_STATE.adminTab = tab;
+      renderAdminTabContent();
+    }
+
+    function renderAdminTabContent() {
+      const box = document.getElementById("adminTabContent");
+      if (!box) return;
+      if (APP_STATE.adminTab === "mahasiswa") renderAdminMahasiswaTab(box);
+      else if (APP_STATE.adminTab === "dosen") renderAdminDosenTab(box);
+      else renderAdminSettingsTab(box);
+    }
+
+    function renderAdminMahasiswaTab(box) {
+      const lang = APP_STATE.activeLang;
+      const skills = getSkills(lang);
+      const students = APP_STATE.usersList.filter(u => u.Role === "Mahasiswa");
+
+      box.innerHTML = `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form onsubmit="createSingleStudent(event)" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-3">
+              <h3 class="text-sm font-extrabold text-slate-900">Tambah Mahasiswa</h3>
+              <input type="text" id="newMhsNim" required placeholder="NIM" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input type="text" id="newMhsNama" required placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input type="text" id="newMhsKelas" required placeholder="Kelas / Prodi" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input type="password" id="newMhsPass" required placeholder="Password Awal" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Simpan Mahasiswa</button>
+            </form>
+
+            <form onsubmit="importBulkStudents(event)" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-3">
+              <h3 class="text-sm font-extrabold text-slate-900">Impor Massal (CSV / Baris per Data)</h3>
+              <p class="text-xs text-slate-500">Format tiap baris: <code class="bg-white px-1.5 py-0.5 rounded border">NIM, Nama Lengkap, Kelas/Prodi, Password</code></p>
+              <textarea id="bulkMhsText" rows="5" required placeholder="224101010001, Ahmad Fauzi, PBA-A, pass123" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Impor Data</button>
+            </form>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold">NIM</th>
+                  <th class="py-2.5 px-3 font-bold">Nama</th>
+                  <th class="py-2.5 px-3 font-bold">Kelas/Prodi</th>
+                  ${skills.map(s => `<th class="py-2.5 px-3 font-bold">${escapeHtml(s.label)}</th>`).join("")}
+                  <th class="py-2.5 px-3 font-bold">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${students.map(st => {
+                  const prog = st.progress?.[lang] || getDefaultProgress()[lang];
+                  return `
+                    <tr class="border-b border-slate-100">
+                      <td class="py-2.5 px-3 font-mono">${escapeHtml(st.Username)}</td>
+                      <td class="py-2.5 px-3 font-semibold">${escapeHtml(st.Nama)}</td>
+                      <td class="py-2.5 px-3 text-slate-600">${escapeHtml(st.Kelas_Prodi || "-")}</td>
+                      ${skills.map(s => `<td class="py-2.5 px-3">${escapeHtml(formatLevelLabel(prog[s.key]?.currentLevel, lang))}</td>`).join("")}
+                      <td class="py-2.5 px-3">
+                        <button type="button" onclick="openAdjustStudentModal('${escapeHtml(st.ID)}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">Atur Level</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function createSingleStudent(e) {
+      e.preventDefault();
+      try {
+        await apiPost({
+          action: "saveUser",
+          mode: "create",
+          username: document.getElementById("newMhsNim").value.trim(),
+          nama: document.getElementById("newMhsNama").value.trim(),
+          kelasProdi: document.getElementById("newMhsKelas").value.trim(),
+          password: document.getElementById("newMhsPass").value.trim(),
+          role: "Mahasiswa",
+          customProgress: JSON.stringify(getDefaultProgress())
+        });
+        await loadAllWorkspaceData();
+        renderAdminMahasiswaTab(document.getElementById("adminTabContent"));
+        showToast("Mahasiswa berhasil ditambahkan.", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    async function importBulkStudents(e) {
+      e.preventDefault();
+      const lines = document.getElementById("bulkMhsText").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const records = lines.map(line => {
+        const parts = line.split(",").map(p => p.trim());
+        return {
+          username: parts[0] || "",
+          nama: parts[1] || "Mahasiswa",
+          kelasProdi: parts[2] || "-",
+          password: parts[3] || parts[0] || "123456"
+        };
+      });
+      try {
+        const res = await apiPost({ action: "bulkImportUsers", records });
+        await loadAllWorkspaceData();
+        renderAdminMahasiswaTab(document.getElementById("adminTabContent"));
+        showToast(res.message || "Impor selesai.", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function openAdjustStudentModal(userId) {
+      const st = APP_STATE.usersList.find(u => String(u.ID) === String(userId));
+      if (!st) return;
+      const lang = APP_STATE.activeLang;
+      const skills = getSkills(lang);
+      const prog = st.progress?.[lang] || getDefaultProgress()[lang];
+
+      document.getElementById("modalCard").innerHTML = `
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 class="font-extrabold text-slate-900">Atur Level — ${escapeHtml(st.Nama)}</h3>
+            <p class="text-xs text-slate-500">${lang === "Arabic" ? "Bahasa Arab" : "Bahasa Inggris"} • ${escapeHtml(st.Username)}</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form onsubmit="saveStudentLevelAdjustment(event, '${escapeHtml(st.ID)}')" class="p-5 space-y-4">
+          ${skills.map(sk => {
+            const cur = normalizeLevel(prog[sk.key]?.currentLevel);
+            return `
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">${escapeHtml(sk.label)}</label>
+                <select id="adjLvl_${escapeHtml(sk.key)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                  ${renderLevelOptionsHtml(lang).replace(`value="${escapeHtml(cur)}"`, `value="${escapeHtml(cur)}" selected`)}
+                </select>
+              </div>
+            `;
+          }).join("")}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold">Simpan Perubahan</button>
+          </div>
+        </form>
+      `;
+      openModal();
+    }
+
+    async function saveStudentLevelAdjustment(e, userId) {
+      e.preventDefault();
+      const st = APP_STATE.usersList.find(u => String(u.ID) === String(userId));
+      if (!st) return;
+      const lang = APP_STATE.activeLang;
+      const skills = getSkills(lang);
+      const fullProg = st.progress || getDefaultProgress();
+      if (!fullProg[lang]) fullProg[lang] = getDefaultProgress()[lang];
+
+      skills.forEach(sk => {
+        const chosen = document.getElementById(`adjLvl_${sk.key}`).value;
+        fullProg[lang][sk.key] = {
+          ...(fullProg[lang][sk.key] || {}),
+          currentLevel: chosen,
+          taskSubmitted: false,
+          testPassed: false
+        };
+      });
+
+      try {
+        await apiPost({
+          action: "saveUser",
+          mode: "update",
+          id: st.ID,
+          customProgress: JSON.stringify(fullProg)
+        });
+        closeModal();
+        await loadAllWorkspaceData();
+        renderAdminMahasiswaTab(document.getElementById("adminTabContent"));
+        showToast("Level mahasiswa diperbarui.", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function renderAdminDosenTab(box) {
+      const dosens = APP_STATE.usersList.filter(u => u.Role === "Dosen");
+      box.innerHTML = `
+        <div class="space-y-6">
+          <form onsubmit="createDosenAccount(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+            <input type="text" id="newDosenUser" required placeholder="Username / NIP" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input type="text" id="newDosenNama" required placeholder="Nama Dosen" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input type="text" id="newDosenKelas" required placeholder="Kelas / Penugasan" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <div class="flex gap-2">
+              <input type="password" id="newDosenPass" required placeholder="Password" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold shrink-0">Tambah</button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold">Username/NIP</th>
+                  <th class="py-2.5 px-3 font-bold">Nama</th>
+                  <th class="py-2.5 px-3 font-bold">Penugasan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${dosens.map(d => `
+                  <tr class="border-b border-slate-100">
+                    <td class="py-2.5 px-3 font-mono">${escapeHtml(d.Username)}</td>
+                    <td class="py-2.5 px-3 font-semibold">${escapeHtml(d.Nama)}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${escapeHtml(d.Kelas_Prodi || "-")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function createDosenAccount(e) {
+      e.preventDefault();
+      try {
+        await apiPost({
+          action: "saveUser",
+          mode: "create",
+          username: document.getElementById("newDosenUser").value.trim(),
+          nama: document.getElementById("newDosenNama").value.trim(),
+          kelasProdi: document.getElementById("newDosenKelas").value.trim(),
+          password: document.getElementById("newDosenPass").value.trim(),
+          role: "Dosen"
+        });
+        await loadAllWorkspaceData();
+        renderAdminDosenTab(document.getElementById("adminTabContent"));
+        showToast("Akun dosen ditambahkan.", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function renderAdminSettingsTab(box) {
+      box.innerHTML = `
+        <form onsubmit="saveAdminSettings(event)" class="space-y-4 max-w-md">
+          <h3 class="text-base font-extrabold text-slate-900">Pengaturan Sistem</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nilai KKM Kenaikan Level</label>
+            <input type="number" id="setKkm" min="1" max="100" value="${escapeHtml(APP_STATE.settings.KKM_DEFAULT || CONFIG.DEFAULT_KKM)}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Durasi Tes (Menit)</label>
+            <input type="number" id="setDurasi" min="1" max="180" value="${escapeHtml(APP_STATE.settings.DURASI_TES_MENIT || CONFIG.DEFAULT_DURATION_MINUTES)}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold">
+            Simpan Pengaturan
+          </button>
+        </form>
+      `;
+    }
+
+    async function saveAdminSettings(e) {
+      e.preventDefault();
+      const kkm = document.getElementById("setKkm").value;
+      const durasi = document.getElementById("setDurasi").value;
+      try {
+        await apiPost({ action: "updateSettings", kkm, durasi });
+        APP_STATE.settings.KKM_DEFAULT = String(kkm);
+        APP_STATE.settings.DURASI_TES_MENIT = String(durasi);
+        showToast("Pengaturan sistem disimpan.", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function openModal() {
+      const m = document.getElementById("modalBackdrop");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeModal() {
+      const m = document.getElementById("modalBackdrop");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+<!-- ... existing code ... -->
